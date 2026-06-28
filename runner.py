@@ -65,7 +65,6 @@ def resolve_scripts(args):
         # Default: both
         local_scripts = load_scripts_from(get_local_scripts_path())
         global_scripts = load_scripts_from(get_global_scripts_path())
-    print("global scripts:", get_global_scripts_path())
 
     return local_scripts, global_scripts, custom_scripts
 
@@ -126,7 +125,7 @@ def run_script(name, local_scripts, global_scripts, custom_scripts):
         print(f"Error: Unknown script '{name}'.")
         if looked_in:
             print(f"       Looked in: {', '.join(looked_in)} scripts.")
-        print("       Run 'runner.py list' to see available scripts.")
+        print("       Run 'pyr list' to see available scripts.")
         sys.exit(1)
 
     command = source[name]
@@ -138,18 +137,18 @@ def run_script(name, local_scripts, global_scripts, custom_scripts):
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="runner.py",
+        prog="pyr",
         description="PyRunner — lightweight cross-platform script runner",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 examples:
-  runner.py build                          run 'build' (local first, then global)
-  runner.py --local build                  run 'build' from local scripts only
-  runner.py --global build                 run 'build' from global scripts only
-  runner.py --file ./cfg/scripts.json build  run 'build' from custom file
-  runner.py list                           list all scripts
-  runner.py list --local                   list local scripts only
-  runner.py list --global                  list global scripts only
+  pyr build                          run 'build' (local first, then global)
+  pyr --local build                  run 'build' from local scripts only
+  pyr --global build                 run 'build' from global scripts only
+  pyr --file ./cfg/scripts.json build  run 'build' from custom file
+  pyr list                           list all scripts
+  pyr list --local                   list local scripts only
+  pyr list --global                  list global scripts only
         """,
     )
 

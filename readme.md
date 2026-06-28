@@ -137,6 +137,125 @@ Local scripts are ignored.
 
 ---
 
+---
+
+# Installation
+
+## Using the Batch File (Windows)
+
+PyRunner includes a `pyr.bat` file so you don't have to type `py runner.py` every time.
+
+Instead of:
+
+```bash
+py runner.py build
+```
+
+you can simply use:
+
+```bash
+pyr build
+```
+
+## Make `pyr` Available Everywhere
+
+To use `pyr` from any terminal:
+
+1. Place `pyr.bat` and `runner.py` in the same directory.
+2. Add that directory to your system's **PATH** environment variable.
+3. Open a new terminal.
+
+Now you can run PyRunner from any location:
+
+```bash
+pyr build
+pyr list
+pyr doctor
+```
+
+## Linux / macOS
+
+PyRunner includes a `pyr` shell script. To use it as a command from anywhere:
+
+### Make the script executable
+
+```bash
+chmod +x pyr
+```
+
+### Add it to your PATH
+
+Move the `pyr` script to a directory that's already in your `PATH`, for example:
+
+```bash
+sudo mv pyr /usr/local/bin/
+```
+
+> **Note:** Ensure `runner.py` remains in the same directory as the `pyr` script, since the script executes `runner.py`.
+
+### Verify the installation
+
+Open a new terminal and run:
+
+```bash
+pyr --help
+```
+
+You can now use PyRunner from any directory:
+
+```bash
+pyr build
+pyr list
+pyr -g update
+pyr --local build
+pyr --file ~/configs/scripts.json build
+```
+
+## macOS
+
+PyRunner includes a `pyr` shell script. To use it as a command from anywhere:
+
+### Make the script executable
+
+```bash
+chmod +x pyr
+```
+
+### Add it to your PATH
+
+Move the `pyr` script to a directory that's already in your `PATH`, such as `/usr/local/bin` (Intel Macs) or `/opt/homebrew/bin` (Apple Silicon Macs):
+
+```bash
+sudo mv pyr /usr/local/bin/
+```
+
+or
+
+```bash
+sudo mv pyr /opt/homebrew/bin/
+```
+
+> **Note:** Ensure `runner.py` remains in the same directory as the `pyr` script, since the script executes `runner.py`.
+
+### Verify the installation
+
+Open a new Terminal window and run:
+
+```bash
+pyr --help
+```
+
+You can now use PyRunner from any directory:
+
+```bash
+pyr build
+pyr list
+pyr -g update
+pyr --local build
+pyr --file ~/configs/scripts.json build
+```
+
+
 ## Custom Configuration
 
 ```bash
