@@ -1,0 +1,5 @@
+{
+    "scripts": {
+        "AutoRemove": "python D:\\Projects\\scripts\\AutoRemove\\auto-remove.py"
+    }
+}
