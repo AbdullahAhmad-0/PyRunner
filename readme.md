@@ -1,18 +1,84 @@
 # PyRunner
 
+[![PyPI version](https://img.shields.io/pypi/v/py-runner.svg)](https://pypi.org/project/py-runner/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A lightweight, cross-platform script runner inspired by **npm scripts**. Store reusable commands in `scripts.json` files and execute them by name from anywhere.
 
 PyRunner supports both **local** and **global** script collections with automatic priority handling.
 
 ---
 
+# Installation
+
+## Via pip (Recommended)
+
+```bash
+pip install py-runner
+```
+
+Once installed, the `pyr` command will be available everywhere in your terminal:
+
+```bash
+pyr --help
+pyr list
+pyr build
+```
+
+## From Source
+
+```bash
+git clone https://github.com/AbdullahAhmad-0/PyRunner.git
+cd PyRunner
+pip install -e .
+```
+
+Or run directly without installing:
+- **Windows:** Use `pyr.bat <script>`
+- **Linux/macOS:** Use `./pyr <script>`
+
+---
+
+## Manual PATH Setup (Without pip)
+
+### Windows (Using Batch File)
+
+PyRunner includes a `pyr.bat` file so you can use `pyr` directly:
+
+1. Place `pyr.bat` and `runner.py` in the same directory.
+2. Add that directory to your system's **PATH** environment variable.
+3. Open a new terminal.
+
+Now you can run PyRunner from any location:
+
+```bash
+pyr build
+pyr list
+```
+
+### Linux / macOS (Using Shell Script)
+
+PyRunner includes a `pyr` shell script:
+
+1. Make the script executable:
+   ```bash
+   chmod +x pyr
+   ```
+2. Move it to a directory in your `PATH` (such as `/usr/local/bin` on Linux/Intel Macs or `/opt/homebrew/bin` on Apple Silicon Macs):
+   ```bash
+   sudo mv pyr /usr/local/bin/
+   ```
+   > **Note:** Ensure `runner.py` remains in the same directory as the `pyr` script if not installed via pip.
+
+---
+
 # Features
 
-* 🚀 Run scripts by name
+* 🚀 Run scripts by name (`pyr <name>`)
 * 📁 Local and global script collections
 * 🔍 Automatic script lookup
 * ⭐ Local scripts take priority over global scripts
-* 📋 List available local and global scripts
+* 📋 List available local and global scripts (`pyr list`)
 * 📄 Use a custom `scripts.json` file
 * 💻 Cross-platform (Windows, Linux, macOS)
 * ⚡ No external dependencies
@@ -40,15 +106,11 @@ These scripts are intended for a single project.
 
 ## Global Scripts
 
-Stored next to the PyRunner executable.
+Stored in `~/.pyrunner/scripts.json` (or next to the PyRunner executable in `scripts/scripts.json`).
 
 ```text
-PyRunner/
-│
-├── runner.py
-├── scripts/
-│   └── scripts.json
-└── ...
+~/.pyrunner/
+└── scripts.json
 ```
 
 These scripts are available from every directory.
@@ -57,17 +119,17 @@ These scripts are available from every directory.
 
 ## Custom Script File
 
-You may specify any `scripts.json` file.
+You may specify any `scripts.json` file:
 
 ```bash
-py runner.py --file D:/Configs/scripts.json build
+pyr --file D:/Configs/scripts.json build
 ```
 
 ---
 
 # Configuration
 
-Example `scripts.json`
+Example `scripts.json`:
 
 ```json
 {
@@ -87,13 +149,13 @@ Example `scripts.json`
 ## Automatic Mode (Default)
 
 ```bash
-py runner.py build
+pyr build
 ```
 
 Search order:
 
 1. Local `scripts.json`
-2. Global `scripts/scripts.json`
+2. Global `scripts/scripts.json` (or `~/.pyrunner/scripts.json`)
 
 If a script exists in both locations, the **local script is executed**.
 
@@ -104,13 +166,13 @@ If one of the configuration files doesn't exist, it is simply ignored.
 ## Local Only
 
 ```bash
-py runner.py --local build
+pyr --local build
 ```
 
 or
 
 ```bash
-py runner.py -l build
+pyr -l build
 ```
 
 Only the local `scripts.json` is searched.
@@ -122,144 +184,25 @@ Global scripts are ignored.
 ## Global Only
 
 ```bash
-py runner.py --global build
+pyr --global build
 ```
 
 or
 
 ```bash
-py runner.py -g build
+pyr -g build
 ```
 
-Only the global `scripts/scripts.json` is searched.
+Only the global scripts are searched.
 
 Local scripts are ignored.
 
 ---
 
----
-
-# Installation
-
-## Using the Batch File (Windows)
-
-PyRunner includes a `pyr.bat` file so you don't have to type `py runner.py` every time.
-
-Instead of:
-
-```bash
-py runner.py build
-```
-
-you can simply use:
-
-```bash
-pyr build
-```
-
-## Make `pyr` Available Everywhere
-
-To use `pyr` from any terminal:
-
-1. Place `pyr.bat` and `runner.py` in the same directory.
-2. Add that directory to your system's **PATH** environment variable.
-3. Open a new terminal.
-
-Now you can run PyRunner from any location:
-
-```bash
-pyr build
-pyr list
-pyr doctor
-```
-
-## Linux / macOS
-
-PyRunner includes a `pyr` shell script. To use it as a command from anywhere:
-
-### Make the script executable
-
-```bash
-chmod +x pyr
-```
-
-### Add it to your PATH
-
-Move the `pyr` script to a directory that's already in your `PATH`, for example:
-
-```bash
-sudo mv pyr /usr/local/bin/
-```
-
-> **Note:** Ensure `runner.py` remains in the same directory as the `pyr` script, since the script executes `runner.py`.
-
-### Verify the installation
-
-Open a new terminal and run:
-
-```bash
-pyr --help
-```
-
-You can now use PyRunner from any directory:
-
-```bash
-pyr build
-pyr list
-pyr -g update
-pyr --local build
-pyr --file ~/configs/scripts.json build
-```
-
-## macOS
-
-PyRunner includes a `pyr` shell script. To use it as a command from anywhere:
-
-### Make the script executable
-
-```bash
-chmod +x pyr
-```
-
-### Add it to your PATH
-
-Move the `pyr` script to a directory that's already in your `PATH`, such as `/usr/local/bin` (Intel Macs) or `/opt/homebrew/bin` (Apple Silicon Macs):
-
-```bash
-sudo mv pyr /usr/local/bin/
-```
-
-or
-
-```bash
-sudo mv pyr /opt/homebrew/bin/
-```
-
-> **Note:** Ensure `runner.py` remains in the same directory as the `pyr` script, since the script executes `runner.py`.
-
-### Verify the installation
-
-Open a new Terminal window and run:
-
-```bash
-pyr --help
-```
-
-You can now use PyRunner from any directory:
-
-```bash
-pyr build
-pyr list
-pyr -g update
-pyr --local build
-pyr --file ~/configs/scripts.json build
-```
-
-
 ## Custom Configuration
 
 ```bash
-py runner.py --file ./configs/scripts.json build
+pyr --file ./configs/scripts.json build
 ```
 
 Only the specified configuration file is used.
@@ -268,10 +211,10 @@ Only the specified configuration file is used.
 
 # Listing Scripts
 
-Display every available script.
+Display every available script:
 
 ```bash
-py runner.py list
+pyr list
 ```
 
 Example:
@@ -297,7 +240,7 @@ Missing configuration files are skipped automatically.
 ## List Local Scripts
 
 ```bash
-py runner.py list --local
+pyr list --local
 ```
 
 ---
@@ -305,7 +248,7 @@ py runner.py list --local
 ## List Global Scripts
 
 ```bash
-py runner.py list --global
+pyr list --global
 ```
 
 ---
@@ -313,7 +256,7 @@ py runner.py list --global
 ## List Custom File
 
 ```bash
-py runner.py list --file ./configs/scripts.json
+pyr list --file ./configs/scripts.json
 ```
 
 ---
@@ -328,9 +271,9 @@ Local Script
 Global Script
 ```
 
-Example
+Example:
 
-Local
+Local:
 
 ```json
 {
@@ -340,7 +283,7 @@ Local
 }
 ```
 
-Global
+Global:
 
 ```json
 {
@@ -350,13 +293,13 @@ Global
 }
 ```
 
-Running
+Running:
 
 ```bash
-py runner.py build
+pyr build
 ```
 
-executes
+executes:
 
 ```text
 python build.py
@@ -369,7 +312,7 @@ because local scripts always have higher priority.
 # Help
 
 ```bash
-py runner.py --help
+pyr --help
 ```
 
 Displays every available command and option.
@@ -393,6 +336,13 @@ Displays every available command and option.
 
 ---
 
-# License
+## Contributing
 
-MIT License.
+Issues and pull requests are welcome! Feel free to visit the GitHub repository:
+[https://github.com/AbdullahAhmad-0/PyRunner](https://github.com/AbdullahAhmad-0/PyRunner)
+
+---
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
