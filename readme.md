@@ -1,6 +1,6 @@
 # PyRunner
 
-[![PyPI version](https://img.shields.io/pypi/v/py-runner.svg)](https://pypi.org/project/py-runner/)
+[![PyPI version](https://img.shields.io/pypi/v/pyrunner-cli.svg)](https://pypi.org/project/pyrunner-cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A lightweight, cross-platform script runner inspired by **npm scripts**. Store reusable commands in `scripts.json` files and execute them by name from anywhere.
@@ -14,7 +14,7 @@ PyRunner supports both **local** and **global** script collections with automati
 ## Via pip (Recommended)
 
 ```bash
-pip install py-runner
+pip install pyrunner-cli
 ```
 
 Once installed, the `pyr` command will be available everywhere in your terminal:
